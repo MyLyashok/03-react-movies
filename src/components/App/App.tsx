@@ -1,14 +1,15 @@
-import css from './App.module.css'
-import { useState, useEffect } from 'react'
-import { type Movie } from './types/movie';
-import fetchMovies from './services/movieService'
+import css from './App.module.css';
+import { useState, useEffect } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
-import SearchBar from './components/SearchBar/SearchBar';
-import ErrorMessage from './components/ErrorMessage/ErrorMessage';
-import Loader from './components/Loader/Loader';
-import MovieGrid from './components/MovieGrid/MovieGrid';
-import MovieModal from './components/MovieModal/MovieModal';
 
+
+import { type Movie } from '../../types/movie';
+import fetchMovies from '../../services/movieService';
+import SearchBar from '../SearchBar/SearchBar';
+import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import Loader from '../Loader/Loader';
+import MovieGrid from '../MovieGrid/MovieGrid';
+import MovieModal from '../MovieModal/MovieModal';
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -57,7 +58,7 @@ function App() {
       <Toaster position="top-right" />
       {isError && <ErrorMessage />}
       {isLoading && <Loader />}
-      {!isLoading && movies.length > 0 && (<MovieGrid movies={movies} onSelect={(movie) => setSelectedMovie(movie)} />)}
+      {!isLoading && movies.length > 0 && (<MovieGrid movies={movies} onSelect={(movie: Movie) => setSelectedMovie(movie)} />)}
       {selectedMovie && (<MovieModal movie={selectedMovie} onClose={closeModal} />
       )}
     </div>
